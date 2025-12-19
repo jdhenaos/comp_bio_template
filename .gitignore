@@ -27,3 +27,7 @@ data/**/processed/
 _quarto/
 _site/
 _freeze/
+
+.devcontainer/.env
+.env
+config/local.env

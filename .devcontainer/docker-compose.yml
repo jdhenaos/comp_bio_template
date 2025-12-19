@@ -8,6 +8,7 @@ services:
     volumes:
       - ..:/workspaces/project:cached
       - renv_cache:/opt/renv/cache
+      - ${SECURE_DATA_DIR:-}:/secure-data:ro
     working_dir: /workspaces/project
     command: sleep infinity
 
@@ -19,6 +20,7 @@ services:
       - ..:/workspaces/project:cached
       - poetry_cache:/home/vscode/.cache/pypoetry
       - pip_cache:/home/vscode/.cache/pip
+      - ${SECURE_DATA_DIR:-}:/secure-data:ro
     working_dir: /workspaces/project
     command: sleep infinity
 

@@ -1,5 +1,8 @@
 # CompBio template: R (renv) + Python (Poetry) in separate Dev Containers
 
+## Before to start
+1. Modify the `.devcontainer/.env` file with the path for your raw data.
+
 ## Quick start (VS Code)
 1. Open this repository in VS Code.
 2. Command Palette → **Dev Containers: Reopen in Container**
