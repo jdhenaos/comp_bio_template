@@ -35,6 +35,7 @@ jobs:
       - name: Run Python smoke test (Poetry)
         run: |
           docker run --rm \
+            --user root \
             -v "${{ github.workspace }}:/workspaces/project" \
             -w /workspaces/project \
             project-py \
