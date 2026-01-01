@@ -26,18 +26,16 @@ jobs:
   py-smoke:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Build Python image
         run: |
           docker build -t project-py -f .devcontainer/py/Dockerfile .
 
-      - name: Run Python smoke test (Poetry install)
+      - name: Run Python smoke test (Poetry)
         run: |
           docker run --rm \
             -v "${{ github.workspace }}:/workspaces/project" \
             -w /workspaces/project \
             project-py \
-            bash -lc 'poetry install && poetry run python analysis/py/smoke.py'
-
+            bash -lc 'sudo chown -R vscode:vscode /workspaces/project && poetry install && poetry run python analysis/py/smoke.py'
