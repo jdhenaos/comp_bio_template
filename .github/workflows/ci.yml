@@ -38,4 +38,4 @@ jobs:
             -v "${{ github.workspace }}:/workspaces/project" \
             -w /workspaces/project \
             project-py \
-            bash -lc 'sudo chown -R vscode:vscode /workspaces/project && poetry install && poetry run python analysis/py/smoke.py'
+            bash -lc 'chown -R vscode:vscode /workspaces/project && poetry install && poetry run python analysis/py/smoke.py'
